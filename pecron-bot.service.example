@@ -1,0 +1,14 @@
+[Unit]
+Description=Pecron Telegram monitoring bot
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/pecron-bot
+ExecStart=%h/pecron-bot/.venv/bin/python -u %h/pecron-bot/bot.py --config %h/pecron-bot/config.json --state-dir %h/pecron-bot/state
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

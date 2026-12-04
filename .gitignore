@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+/state/
+*.sqlite3*
+*-wal
+*-shm
+/config.json
+/config.local.json
+.env
+.env.*
+*.pem
+*.key

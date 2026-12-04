@@ -1,0 +1,17 @@
+{
+  "pecron": {
+    "region": "eu",
+    "email": "",
+    "password": "",
+    "product_key": "",
+    "device_key": ""
+  },
+  "telegram": {
+    "token": "",
+    "chat_id": 0
+  },
+  "timezone": "UTC",
+  "poll_seconds": 150,
+  "power_alerts_enabled": true,
+  "power_alerts_auto_enable": false
+}

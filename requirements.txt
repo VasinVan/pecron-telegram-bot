@@ -1,0 +1,4 @@
+openpyxl==3.1.5
+matplotlib==3.10.7
+tzdata>=2024.1
+pecron-monitor @ git+https://github.com/attractify-logan/pecron-monitor.git@438808b166b8cda023b4bd9ac9d7126ca5906583
