@@ -924,20 +924,24 @@ class BotTests(unittest.TestCase):
             journal.db.close()
 
     def test_statistics_overlap_samples_and_chart(self):
+        # Keep the entire report window after the Unix epoch for Windows.
+        start = 1_700_000_000
         with tempfile.TemporaryDirectory() as work:
             journal = Journal(Path(work)/"test.sqlite3", "Europe/Moscow", True)
-            with journal.db:
-                journal.event("power_lost", 1200)
-                journal.event("power_restored", 1800, duration=600)
-                journal.db.execute("INSERT INTO samples VALUES (?,?,?,?)", (1400, 75, 0, 200))
-                journal.db.execute("INSERT INTO samples VALUES (?,?,?,?)", (1600, 72, 0, 250))
-            report = summary(journal, 1, now=2000)
-            self.assertIn("Отключений в периоде: 1", report)
-            self.assertIn("0 ч 10 мин", report)
-            self.assertIn("Замеров для графиков: 2", report)
-            self.assertTrue(chart(journal, 1, now=2000).startswith(b"\x89PNG"))
-            self.assertTrue(chart(journal, 7, now=2000).startswith(b"\x89PNG"))
-            journal.db.close()
+            try:
+                with journal.db:
+                    journal.event("power_lost", start + 1200)
+                    journal.event("power_restored", start + 1800, duration=600)
+                    journal.db.execute("INSERT INTO samples VALUES (?,?,?,?)", (start + 1400, 75, 0, 200))
+                    journal.db.execute("INSERT INTO samples VALUES (?,?,?,?)", (start + 1600, 72, 0, 250))
+                report = summary(journal, 1, now=start + 2000)
+                self.assertIn("Отключений в периоде: 1", report)
+                self.assertIn("0 ч 10 мин", report)
+                self.assertIn("Замеров для графиков: 2", report)
+                self.assertTrue(chart(journal, 1, now=start + 2000).startswith(b"\x89PNG"))
+                self.assertTrue(chart(journal, 7, now=start + 2000).startswith(b"\x89PNG"))
+            finally:
+                journal.db.close()
 
     def test_statistics_counts_battery_runtime_separately_from_outage(self):
         with tempfile.TemporaryDirectory() as work:
