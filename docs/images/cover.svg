@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <title>Pecron в Telegram</title>
+  <desc>Тёплый свет настольной лампы, портативная станция и вечернее окно.</desc>
+  <defs>
+    <linearGradient id="room" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#172637"/><stop offset="1" stop-color="#374453"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#344862"/><stop offset="1" stop-color="#7f7280"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffce88" stop-opacity=".55"/><stop offset="1" stop-color="#ffbc71" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x2="1" y2="1">
+      <stop stop-color="#f9dda0"/><stop offset="1" stop-color="#d89658"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#room)"/>
+  <path d="M671 342H1200v50q0 28-28 28H671z" fill="#222e3d"/>
+  <rect x="879" y="46" width="239" height="237" rx="111" fill="#1e2c3b" stroke="#647082" stroke-width="2"/>
+  <rect x="892" y="59" width="213" height="211" rx="100" fill="url(#sky)"/>
+  <path d="M898 207l48-33 42 21 51-38 58 47q-17 63-98 66-77 0-101-63z" fill="#384957"/>
+  <path d="M908 224l59-23 42 18 42-11 38 18q-29 44-90 44-62 0-91-46z" fill="#263849"/>
+  <path d="M999 60v209M895 156h209" stroke="#192838" stroke-opacity=".6" stroke-width="3"/>
+  <circle cx="1047" cy="106" r="15" fill="#f3d9b2"/>
+  <circle cx="1054" cy="101" r="13" fill="#4a5269"/>
+  <g fill="#e1cfbb"><circle cx="951" cy="105" r="2"/><circle cx="976" cy="127" r="1.5"/><circle cx="1076" cy="131" r="1.5"/></g>
+  <ellipse cx="757" cy="222" rx="286" ry="186" fill="url(#glow)"/>
+  <path d="M756 144v178" fill="none" stroke="#c38f65" stroke-width="7" stroke-linecap="round"/>
+  <rect x="717" y="320" width="78" height="10" rx="5" fill="#b17f60"/>
+  <path d="M722 119q34-12 68 0l32 67q-65 13-131 0z" fill="url(#shade)"/>
+  <ellipse cx="756" cy="186" rx="65" ry="8" fill="#ffe5ab"/>
+  <path d="M930 256v-15q0-12 12-12h43q12 0 12 12v15" fill="none" stroke="#273647" stroke-width="10"/>
+  <rect x="860" y="250" width="207" height="80" rx="15" fill="#263545" stroke="#75808a" stroke-width="2"/>
+  <rect x="878" y="268" width="80" height="31" rx="6" fill="#15222f"/>
+  <rect x="896" y="277" width="32" height="13" rx="3" fill="none" stroke="#9edec4" stroke-width="2"/>
+  <path d="M929 281h3v5h-3M900 280h21v7h-21z" fill="#9edec4"/>
+  <g fill="#15222f" stroke="#637584" stroke-width="1.5"><circle cx="987" cy="284" r="11"/><circle cx="1026" cy="284" r="11"/></g>
+  <path d="M697 332h397" stroke="#a47e6b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M1092 327l-12-34m13 34 8-47m-6 44 24-27" stroke="#83a796" stroke-width="3" stroke-linecap="round"/>
+  <path d="M1080 312h25l-4 18h-17z" fill="#bd856b"/>
+  <g font-family="system-ui, 'Segoe UI', sans-serif">
+    <text x="74" y="126" fill="#f5c990" font-size="18" font-weight="600" letter-spacing="3">ДОМАШНИЙ МОНИТОРИНГ</text>
+    <text x="70" y="197" fill="#fff4e5" font-size="57" font-weight="700">Pecron в Telegram</text>
+    <text x="74" y="252" fill="#dbe4ec" font-size="25">Свет, заряд и запас времени</text>
+    <text x="74" y="286" fill="#dbe4ec" font-size="25">под рукой.</text>
+    <path d="M75 332h70" stroke="#efbb7f" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

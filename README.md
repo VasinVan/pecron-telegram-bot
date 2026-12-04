@@ -1,12 +1,70 @@
 # Pecron Telegram Bot
 
+![Pecron в Telegram. Вечернее окно, настольная лампа и портативная станция](docs/images/cover.svg)
+
 Бот читает показания портативной электростанции Pecron из облака и показывает их в Telegram. Есть уведомления о пропадании и возвращении сети, журнал SQLite, графики, PDF и экспорт Excel. Владелец управляет доступом по приглашениям. Дополнительные аккумуляторы отображаются, если облако передаёт их показания.
+
+## Как выглядит бот
+
+Кнопка **«Состояние»** показывает, откуда идёт питание, сколько осталось заряда и на какое время его примерно хватит. Здесь два примера сообщения с вымышленными показаниями.
+
+![Два учебных примера статуса Pecron: питание от сети и работа от станции](docs/images/status.png)
+
+В **«Статистике»** видны начало и конец каждого отключения, время без городской сети, время работы от аккумулятора, заряд и нагрузка.
+
+<details>
+<summary>Открыть пример отчёта за сутки</summary>
+
+![Суточный отчёт по учебным замерам: два отключения, шкала питания, заряд и нагрузка](docs/images/statistics.png)
+
+</details>
+
+## Совместимость
+
+Бот запускается из терминала. Сообщения, уведомления и графики открываются в Telegram на компьютере и телефоне.
+
+| Где запустить бота | Что понадобится |
+| --- | --- |
+| Windows 10 или 11 | Python 3.12 и Git for Windows. Команды для PowerShell ниже. |
+| macOS на Apple Silicon или Intel | Python 3.12 и Git. Установщик Python universal2 подходит для обоих типов Mac. |
+| Ubuntu | Python 3.11 или 3.12, пакет `venv` для выбранной версии Python и Git. |
+
+Компьютеру с ботом нужен доступ к облаку Pecron и Telegram. Устройство Pecron должно быть добавлено в ваш аккаунт и отображаться онлайн в приложении.
 
 ## 1. Установите программу
 
-Нужны Python 3.11 или 3.12, Git и устройство Pecron, которое видно онлайн в приложении Pecron. Скачайте проект или клонируйте репозиторий в отдельный каталог. Откройте терминал в этом каталоге.
+На GitHub выберите **Code → Download ZIP**, распакуйте архив и откройте терминал в папке, где лежит `bot.py`. Можно также клонировать репозиторий через Git.
 
-Ubuntu или macOS
+### Windows
+
+Установите [Python 3.12 для Windows](https://www.python.org/downloads/windows/) и [Git for Windows](https://git-scm.com/install/windows). Откройте PowerShell в папке проекта.
+
+```powershell
+py -3.12 --version
+git --version
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item config.example.json config.json
+notepad config.json
+```
+
+Для команд настройки и запуска используйте `.\.venv\Scripts\python.exe` вместо `python`. Активация окружения PowerShell не требуется. Храните `config.json` в папке проекта внутри своего профиля Windows.
+
+### macOS
+
+Установите [Python 3.12 для macOS](https://www.python.org/downloads/macos/) и проверьте наличие Git через `git --version`. Если Git отсутствует, установите [Command Line Tools](https://git-scm.com/install/mac) командой `xcode-select --install`. При установке Python с python.org запустите `Install Certificates.command` из папки **Applications → Python 3.12**.
+
+```bash
+python3.12 --version
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp config.example.json config.json
+chmod 600 config.json
+open -e config.json
+```
+
+### Ubuntu
 
 ```bash
 python3 -m venv .venv
@@ -16,15 +74,7 @@ cp config.example.json config.json
 chmod 600 config.json
 ```
 
-Windows PowerShell
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item config.example.json config.json
-```
-
-В дальнейших командах Windows используйте `.\.venv\Scripts\python.exe` вместо `python`. Храните `config.json` в своём профиле Windows и ограничьте доступ к каталогу.
+Если команда `python3 --version` показывает другую версию Python, создайте окружение через `python3.12 -m venv .venv` после установки Python 3.12 и соответствующего пакета `venv`.
 
 ## 2. Создайте своего Telegram-бота
 
@@ -69,7 +119,7 @@ python bot.py --config config.json --check
 python bot.py --config config.json --state-dir state
 ```
 
-Первая команда проверяет заполнение полей. Вторая делает один запрос в облако Pecron и выводит нормализованные показания. Третья запускает мониторинг. После запуска откройте Telegram и отправьте боту `/start`, затем выберите **«Состояние»**.
+Первая команда проверяет заполнение полей. Вторая делает один запрос в облако Pecron и выводит нормализованные показания. Третья запускает мониторинг. После запуска откройте Telegram и отправьте боту `/start`, затем выберите **«Состояние»**. При ручном запуске держите окно терминала открытым. Чтобы остановить бота, нажмите **Ctrl+C**.
 
 В **«Админке»** владелец выдаёт приглашения и управляет уведомлениями. Автоматическое включение AC после разряда выключено по умолчанию. Включайте его только для подходящей схемы питания. Сетевой режим определяется по телеметрии станции, время переключения — по полученным замерам.
 
