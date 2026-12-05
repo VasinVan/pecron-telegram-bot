@@ -23,6 +23,7 @@ from battery_monitor import BatteryHistory, reading_text, telemetry as battery_t
 from energy_time import telemetry as energy_telemetry, describe as energy_description
 from energy_time import backup_description
 from interesting_facts import FACTS
+from local_reader import LocalReader, local_settings
 
 ACCESS_DURATIONS = {3600: "1 час", 86400: "1 день", 7*86400: "7 дней",
                     30*86400: "30 дней", 0: "Бессрочно"}
@@ -121,6 +122,7 @@ class Pecron:
         self.config = config
         self.session = {}
         self.preferred_domain = None
+        self.local_reader = LocalReader(config, snapshot)
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({})) if config.get("direct_reads", True) else None
 
     def request(self, url, token, stage):
@@ -195,6 +197,9 @@ class Pecron:
             return
 
     def read(self):
+        return self.local_reader.read(self.read_cloud)
+
+    def read_cloud(self):
         from constants import REGIONS
 
         cfg = self.config
@@ -233,6 +238,15 @@ class Pecron:
     def enable_ac(self):
         from cloud_api import set_device_property_rest
         from constants import REGIONS
+        if self.local_reader.settings is not None:
+            confirmation = self.read_cloud()
+            if not (confirmation.get("ac") is False
+                    and confirmation.get("battery") is not None
+                    and 3 <= confirmation["battery"] <= 100
+                    and confirmation.get("input") is not None
+                    and confirmation["input"] >= 20):
+                logging.warning("AC recovery: cloud confirmation rejected")
+                return False
         if not self.session.get("token"):
             raise ValueError("Нет подтверждённой облачной сессии")
         cfg = self.config
@@ -1402,6 +1416,10 @@ def main():
         ZoneInfo(timezone)
     except (ZoneInfoNotFoundError, TypeError, ValueError):
         parser.error("Укажите корректный часовой пояс IANA в поле timezone.")
+    try:
+        local_settings(device)
+    except ValueError as error:
+        parser.error(str(error))
     pecron = Pecron(config["pecron"])
     if args.check:
         try:
